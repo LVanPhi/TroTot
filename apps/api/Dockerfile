@@ -13,7 +13,7 @@ COPY apps/api/ ./
 COPY apps/worker/models/aggregator/ /worker/models/aggregator/
 RUN dotnet publish "src/${PROJECT}/${PROJECT}.csproj" -c Release -a "$TARGETARCH" -o /out /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS api
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS api
 WORKDIR /app
 COPY --from=build /out ./
 ENV ASPNETCORE_URLS=http://+:8080
