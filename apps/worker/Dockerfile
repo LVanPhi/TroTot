@@ -1,5 +1,5 @@
 # Worker image (consume and serve-embed). Multi-arch: linux/amd64 and linux/arm64.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # upgrade pulls Debian security fixes newer than the base image (Trivy blocks fixable High CVEs).
 RUN apt-get update \
