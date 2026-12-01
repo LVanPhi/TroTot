@@ -4,7 +4,7 @@
 #   docker build -f apps/api/Dockerfile --build-arg PROJECT=TroViec.Maintenance --target maintenance .
 # The SDK stage runs on the build machine and cross-publishes for TARGETARCH (amd64 / arm64).
 
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG PROJECT
 ARG TARGETARCH
 WORKDIR /src
