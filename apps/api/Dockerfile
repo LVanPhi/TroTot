@@ -21,7 +21,7 @@ EXPOSE 8080
 USER $APP_UID
 ENTRYPOINT ["dotnet", "TroViec.Api.dll"]
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0 AS migrator
+FROM mcr.microsoft.com/dotnet/runtime:11.0 AS migrator
 WORKDIR /app
 COPY --from=build /out ./
 COPY db/migrations ./db/migrations
@@ -30,7 +30,7 @@ USER $APP_UID
 ENTRYPOINT ["dotnet", "TroViec.Migrator.dll"]
 CMD ["migrate"]
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0 AS maintenance
+FROM mcr.microsoft.com/dotnet/runtime:11.0 AS maintenance
 WORKDIR /app
 COPY --from=build /out ./
 USER $APP_UID
