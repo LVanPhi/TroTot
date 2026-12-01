@@ -1,5 +1,5 @@
 # Next.js standalone server. Build context: apps/web. Multi-arch: linux/amd64 and linux/arm64.
-FROM node:24-slim AS build
+FROM node:25-slim AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -9,7 +9,7 @@ COPY . .
 ENV NEXT_PUBLIC_API_BASE_URL="" NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 
-FROM node:24-slim
+FROM node:25-slim
 # The server only needs `node`; drop the bundled npm/corepack (and their dependencies' CVEs) from the runtime image.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
